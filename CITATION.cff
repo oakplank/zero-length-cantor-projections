@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when referring to this result."
+title: "Zero-length projections of independent Cantor sets"
+authors:
+  - family-names: Branch
+    given-names: Jacob
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/oakplank/zero-length-cantor-projections"
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Branch
+      given-names: Jacob
+  title: "Zero-length projections of independent Cantor sets"
+  year: 2026
+  url: "https://github.com/oakplank/zero-length-cantor-projections/blob/v1.0.0/PAPER.md"
