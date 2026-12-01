@@ -2,11 +2,11 @@
 
 Jacob Branch ([@oakplank](https://github.com/oakplank))
 
-Research preprint · 1 December 2026
+Research preprint · Version 1.0.1 · 1 December 2026
 
 [Lean theorem](ProductDimension.lean#L204) · [Reproduce the proof check](README.md#check-the-proof)
 
-**Abstract.** The sum of the middle-thirds Cantor set and a scaled middle-fourths Cantor set has zero Lebesgue measure for a dense $G_\delta$ set of positive scales. Its Hausdorff dimension is one at every positive scale. We prove the length assertion by showing that every point in the sum misses the same interval modulo one at infinitely many frequencies. For initial blocks of digits in two independent integer bases, we give the exact threshold between this construction and a finite union of intervals at every scale. The example answers Hochman's ICM Problem 4.10 negatively and supplies the scaled null support suggested by Nazarov, Peres and Shmerkin. The length at the prescribed unscaled value remains open.
+**Abstract.** Take the Cantor sets that retain the two outer thirds and the two outer quarters, respectively. The sum of the first set and a scaled copy of the second has zero Lebesgue measure for a dense $G_\delta$ set of positive scales. Its Hausdorff dimension is one at every positive scale. At infinitely many frequencies, every point of the sum misses the same interval modulo one. The corresponding digit sets give a negative answer to Hochman's ICM Problem 4.10 and supply the scaled null support suggested by Nazarov, Peres and Shmerkin. For initial blocks of digits we also show how the classical thickness threshold separates this construction from a finite union of intervals at every scale. The length at the prescribed unscaled value remains open.
 
 ## 1. The two Cantor sets
 
@@ -16,14 +16,22 @@ $$
 K_{p,d}=\left\{\sum_{i\ge 1}a_i p^{-i} : a_i\in\{0,\ldots,d\}\right\},\qquad s=\frac{d}{p-1}.
 $$
 
-The convex hull is $[0,s]$. In the binary-digit case, $C_{1/p}=(p-1)K_{p,1}$ is the central Cantor set in $[0,1]$ with contraction ratio $1/p$. Two bases $p,q$ are *multiplicatively independent* when no positive power of one equals a positive power of the other. Equivalently, $\log p/\log q$ is irrational.
+The convex hull of $K_{p,d}$ is $[0,s]$. In particular, $K_{p,1}$ uses digits $\{0,1\}$ and has maximum $1/(p-1)$. For $p\ge3$, let $C_{1/p}$ be the central Cantor set obtained from $[0,1]$ by keeping the two outer intervals of relative length $1/p$ at every step. Its allowed base-$p$ digits are $\{0,p-1\}$. Multiplying every digit by $p-1$ gives $C_{1/p}=(p-1)K_{p,1}$.
 
-**Theorem 1.** Let $p,q$ be multiplicatively independent. For the sets $K=K_{p,d}$ and $L=K_{q,e}$, put $s=d/(p-1)$ and $t=e/(q-1)$.
+Two bases $p,q$ are *multiplicatively independent* when no positive power of one equals a positive power of the other. Equivalently, $\log p/\log q$ is irrational.
 
-1. If $s+t<1$, the positive scales $\lambda$ with $\lvert K+\lambda L\rvert=0$ form a dense $G_\delta$.
+**Theorem 1.** For the sets $K=K_{p,d}$ and $L=K_{q,e}$, put $s=d/(p-1)$ and $t=e/(q-1)$.
+
+1. If $s+t<1$ and $p,q$ are multiplicatively independent, the positive scales $\lambda$ with $\lvert K+\lambda L\rvert=0$ form a dense $G_\delta$.
 2. If $s+t\ge 1$, then $K+\lambda L$ is a finite union of nondegenerate closed intervals for every $\lambda>0$.
 
-Here $\lvert\cdot\rvert$ denotes Lebesgue measure. A dense $G_\delta$ is an intersection of countably many dense open sets. For $p=3,\ q=4,\ d=e=1$ one has $s+t=5/6$. The change of scale $\lambda=3\Lambda/2$ gives the assertion for $C_{1/3}+\Lambda C_{1/4}$. By the dimension theorem of Peres and Shmerkin, the dimension is $\min(1,\log_3 2+\log_4 2)=1$ for every $\Lambda>0$ [1].
+Here $\lvert\cdot\rvert$ denotes Lebesgue measure. A dense $G_\delta$ is an intersection of countably many dense open sets. For $p=3,\ q=4,\ d=e=1$ the two digit sets have maxima $1/2$ and $1/3$, so $s+t=5/6$. Their normalized copies satisfy
+
+$$
+C_{1/3}+\Lambda C_{1/4}=2\left(K_{3,1}+\frac{3\Lambda}{2}K_{4,1}\right).
+$$
+
+By the dimension theorem of Peres and Shmerkin, this sum has dimension $\min(1,\log_3 2+\log_4 2)=1$ for every $\Lambda>0$ [1].
 
 ## 2. A missing interval in every shifted digit expansion
 
@@ -42,7 +50,7 @@ $$
 for some $m$. Fix one such scale. For any $x\in K$, the integer part of its shifted expansion leaves a tail in $[0,s]$. In symbols $p^k x\in\mathbb Z+K$. Similarly $q^m y\in\mathbb Z+L$ for every $y\in L$. Since $0\le y\le t$, the decomposition
 
 $$
-p^k(x+\lambda y)=p^k x+q^m y+(p^k\lambda-q^m)y
+p^{k}\cdot(x+\lambda y)=p^k x+q^m y+(p^k\lambda-q^m)y
 $$
 
 shows that the fractional part always lies in $[0,c]$. The interval $(c,1)$ is missed by every point of the sum at each of the selected frequencies.
@@ -57,7 +65,36 @@ Here the braces denote fractional part. For an interval $F$, integration over th
 
 Apply the lemma at $T=p^k$ and $J=(c,1)$. The integral vanishes at every selected frequency, so $\lvert K+\lambda L\rvert=0$. Finally, $K+\lambda L$ moves by at most $t\lvert\lambda-\lambda'\rvert$ in Hausdorff distance when the scale changes to $\lambda'$. By outer regularity its measure is upper semicontinuous. Hence its entire zero set is $G_\delta$. It contains the dense set constructed above.
 
-**The other side of the threshold.** Arrange all the weights $p^{-i}$ with $d$ copies and $\lambda q^{-j}$ with $e$ copies in decreasing order. Their subsums are exactly $K+\lambda L$. For every sufficiently small weight $w$, the largest strictly smaller weight in the first progression is at least $w/p$. That progression contributes at least $sw$ strictly below $w$. The second contributes at least $tw$. If $s+t\ge 1$, each term in a sufficiently late tail is at most the sum of all later terms. Every target from zero to the total tail sum has a greedy expansion. Include the current term whenever the remaining target exceeds the sum of later terms. The remaining target stays between zero and that later sum, which tends to zero. The finitely many initial choices give the asserted finite union [6].
+### The interval case, including equality
+
+Fix $\lambda>0$ and suppose $s+t\ge1$. Form a sequence $w_1\ge w_2\ge\cdots$ from $d$ copies of each $p^{-i}$ and $e$ copies of each $\lambda q^{-j}$, for $i,j\ge1$. Keep all repeated weights. Choosing any subset of the copies at one position gives exactly the allowed digits there. Thus the sums of subsequences are precisely $K+\lambda L$. The series has total $s+\lambda t$.
+
+**Bound the tail.** Write $R_n=\sum_{h>n}w_h$. Take $w=w_n\le\min(p^{-1},\lambda q^{-1})$. Let $i$ be the first index with $p^{-i}<w$ and $j$ the first with $\lambda q^{-j}<w$. The preceding weights are at least $w$. Every copy counted below is strictly smaller than $w$, so it occurs after position $n$ even if some weights tie. Summing the two geometric series gives
+
+$$
+\begin{aligned}
+R_n &\ge d\sum_{\ell=i}^{\infty}p^{-\ell}
+       +e\lambda\sum_{\ell=j}^{\infty}q^{-\ell}\\
+    &=s\,p^{-(i-1)}+t\,\lambda q^{-(j-1)}
+      \ge (s+t)w_n\ge w_n .
+\end{aligned}
+$$
+
+**Fill the tail interval.** Since $w_n\to0$, choose $N$ so the bound holds for all $n\ge N$. At position $n$, skipping the weight allows a remaining target in $[0,R_n]$ and taking it allows a target in $[w_n,w_n+R_n]$. These intervals overlap or meet because $w_n\le R_n$. Starting with any target in $[0,w_N+R_N]$, skip $w_n$ if the current target is at most $R_n$. Otherwise subtract $w_n$. After this choice the remainder lies in $[0,R_n]$. Since $R_n\to0$, the chosen terms sum to the original target [6]. Each choice of the first $N-1$ terms now contributes a translate of the same interval $[0,w_N+R_N]$. These finitely many translates give the entire sum, and their common length is positive.
+
+Coarse gaps can survive even at equality. Take $K=K_{3,1}$, $L=K_{5,2}$ and $\lambda=1/10$. Here $s=t=1/2$. The first ternary digit places $K$ in $[0,1/6]\cup[1/3,1/2]$, and $\lambda L\subset[0,1/20]$. Thus the sum misses $(13/60,1/3)$.
+
+### Comparison with Newhouse's Gap Lemma
+
+For $s<1$, each first-level piece of $K_{p,d}$ has hull length $s/p$, and each gap between neighbors has length $(1-s)/p$. The ratio repeats at each level. In decreasing order of gap size, each bridge beside a gap includes the adjoining piece. At the leftmost first-level gap the bridge on the left is exactly one piece. This gives the thickness $\tau(K)=s/(1-s)$ [5, §2.1]. Likewise $\tau(L)=t/(1-t)$ for $t<1$. Thus
+
+$$
+\tau(K)\tau(L)\ge1\quad\Longleftrightarrow\quad s+t\ge1 .
+$$
+
+Newhouse's Gap Lemma gives intersection for thickness product greater than one if the hulls overlap and neither set lies in a gap of the other [9]. Apply it to $K$ and $z-\lambda L$ to test whether $z\in K+\lambda L$. Astels includes equality. At product at least one, the sum fills its hull if each set's largest gap is at most the other set's hull length [10]. Section 4 applies that result to smaller copies to recover the finite union at every scale. If either digit alphabet is full, its set is $[0,1]$ and the tail proof applies directly.
+
+For the counterexample, $\tau(K_{3,1})=1$ and $\tau(K_{4,1})=1/2$. Their product is $1/2$ at every positive scale. The zero-length conclusion in this range follows from the missing interval in the digit expansion.
 
 ## 3. Consequences for projections and slices
 
@@ -75,9 +112,17 @@ Make each compact set invariant under its original multiplier by taking its imag
 
 Nazarov, Peres and Shmerkin proved singularity of the natural convolution at a dense set of scales for independent Pisot reciprocals. Their Lemma 4.2 gives the near resonances. Their final section distinguishes singularity of this distribution from zero length of its support [3]. A singular distribution can have a full interval as its support. The proof above uses a gap valid for every point of the support.
 
-Miwa obtained the same digit-width threshold for a radial interior problem and used a related digit-shift obstruction [5]. The upper side of the threshold is a classical subsum or thickness argument [6]. The earlier *Two bases* note records the change of scale and a related lattice identity [7]. The proof of Erdős 125 by Tsoukalas and coauthors uses a lower-digit gap to control the density of an integer sum [8]. Here the absolute error $\lvert p^k\lambda-q^m\rvert$ bounds the error uniformly for real points in both Cantor sets. These antecedents supply the two ingredients of the proof.
+Miwa obtained the same digit-width threshold for a radial interior problem and used a related digit-shift obstruction [5]. The earlier *Two bases* note records the change of scale and a related lattice identity [7]. The proof of Erdős 125 by Tsoukalas and coauthors uses a lower-digit gap to control the density of an integer sum [8]. Here the absolute error $\lvert p^k\lambda-q^m\rvert$ bounds the error uniformly for real points in both Cantor sets.
 
-**Research and verification.** Jacob Branch (@oakplank) directed the research. OpenAI Codex derived the argument and ran the checks. A separate Codex review checked the statements against the original questions, the measure argument, and the threshold. The theorem has an elementary proof and requires no numerical computation. The accompanying Lean proof checks that the zero-length scales form a dense $G_\delta$, including for the normalized Cantor sets. Section 3 uses the classical dimension theorem [1] to obtain the counterexample. Independent human review is pending.
+**The interval case from Astels's theorem.** Suppose $s,t<1$ and $s+t\ge1$. The largest gaps of $K$ and $\eta L$ have lengths $(1-s)/p$ and $\eta(1-t)/q$. They fit in the opposite hulls exactly when
+
+$$
+a=\frac{1-s}{pt}\le\eta\le\frac{qs}{1-t}=b .
+$$
+
+Since $st\ge(1-s)(1-t)$, we have $b/a\ge pq$. Given $\lambda>0$, choose $j$ with $\lambda q^{-j}<a$. Choose the least $i\ge0$ for which $\eta=\lambda q^{-j}p^i\ge a$. Then $a\le\eta<pa\le b$, so $K+\eta L$ fills its hull by [10]. Fixing the first $i$ digits of $K$ and the first $j$ digits of $L$ gives a translate of $p^{-i}(K+\eta L)$. There are finitely many such choices and they cover $K+\lambda L$. Thus the interval assertion also follows from the classical thickness theorem.
+
+**Research and verification.** Jacob Branch (@oakplank) directed the research. OpenAI Codex derived the argument and checked it in a separate review. The Lean files prove Theorem 1(1), including the normalized example, and verify the full counterexample in §3. They check independence, closed invariant factors, product dimension greater than one, and a zero-length orthogonal projection onto an oblique line. Theorem 1(2) is proved above in natural language.
 
 ## References
 
@@ -96,3 +141,7 @@ Miwa obtained the same digit-width threshold for a radial interior problem and u
 7. MrlyProd, [*Two bases*](https://mrly.net/research/notes/cobham/), Object S. Resonance normalization and the lattice length identity.
 
 8. G. Tsoukalas et al., [*Advancing mathematics research with AI-driven formal proof search*](https://arxiv.org/abs/2605.22763), 2026. Appendix B.4.
+
+9. S. Newhouse, [*The abundance of wild hyperbolic sets and non-smooth stable sets for diffeomorphisms*](https://doi.org/10.1007/BF02684771), Publ. Math. IHÉS 50 (1979), 101–151. Lemma 4.
+
+10. S. Astels, [*Thickness measures for Cantor sets*](https://doi.org/10.1090/S1079-6762-99-00068-2), Electron. Res. Announc. Amer. Math. Soc. 5 (1999), 108–111. §2.
