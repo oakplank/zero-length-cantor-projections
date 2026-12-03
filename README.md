@@ -1,6 +1,6 @@
 # Zero-length projections of independent Cantor sets
 
-[Read the paper](PAPER.md) · [Full counterexample in Lean](ProductDimension.lean#L204) · [Typesetting source](cantor-projections.typ)
+[Read the paper (PDF)](cantor-projections.pdf) · [Read on GitHub](PAPER.md) · [Full counterexample in Lean](ProductDimension.lean#L204) · [Typesetting source](cantor-projections.typ)
 
 Jacob Branch · Research preprint · Version 1.0.1 · 1 December 2026
 
